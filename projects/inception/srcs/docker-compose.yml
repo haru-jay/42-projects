@@ -1,0 +1,76 @@
+name: inception
+
+services:
+  nginx:
+    build: ./requirements/nginx
+    image: nginx:1.0
+    container_name: nginx
+    env_file: .env
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+
+  wordpress:
+    build: ./requirements/wordpress
+    image: wordpress:1.0
+    container_name: wordpress
+    env_file: .env
+    secrets:
+      - db_user_password
+      - wp_admin_password
+      - wp_user_password
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+
+  mariadb:
+    build: ./requirements/mariadb
+    image: mariadb:1.0
+    container_name: mariadb
+    env_file: .env
+    secrets:
+      - db_user_password
+      - db_root_password
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - inception
+    restart: unless-stopped
+
+networks:
+  inception:
+    driver: bridge
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${DATA_DIR:?Use the project Makefile}/mariadb
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${DATA_DIR:?Use the project Makefile}/wordpress
+
+secrets:
+  db_user_password:
+    file: ../secrets/db_user_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt
