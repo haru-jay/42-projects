@@ -1,8 +1,14 @@
 # 42 Projects
 
-42경산에서 C/C++와 시스템 프로그래밍을 학습하며 수행한 프로젝트입니다. Linux 환경에서 테스트와 과제 평가를 받은 작업을 모았으며, 소스 코드와 실행 방법, 구현 과정에서 배운 점을 함께 정리했습니다.
+42경산에서 수행한 프로젝트의 소스와 실행 방법을 정리했습니다. Linux에서 테스트와 과제 평가를 받은 C/C++ 프로젝트부터 팀 개발 워크스페이스 Crewloom의 Python 코어 엔진까지, 구현 과정에서 내린 판단과 배운 점을 함께 담았습니다.
 
 ## 대표 프로젝트
+
+### ft_transcendence — Crewloom 코어 엔진
+
+**본인 담당은 초기 제품 구상과 코어 엔진 개발입니다.** 팀에서 검증한 코드와 실제로 병합할 코드가 달라지는 문제를 다뤘습니다. 요구사항과 검증 결과를 버전별로 연결하고, 리뷰 이력을 보존하면서 현재 승인 효력과 병합 가능 여부를 따로 판단합니다.
+
+[프로젝트와 실행 방법](projects/ft_transcendence/) · [리뷰 로직](projects/ft_transcendence/src/crewloom_core/db/reviews.py) · [Git 반영 결과 복구](projects/ft_transcendence/src/crewloom_core/db/merges.py) · [테스트](projects/ft_transcendence/tests/)
 
 ### Minishell — 문자열을 명령 실행으로 연결
 
@@ -32,6 +38,7 @@
 
 | 프로젝트 | 기술·분야 | 주요 구현 |
 | --- | --- | --- |
+| [ft_transcendence](projects/ft_transcendence/) | Python · FastAPI · PostgreSQL | Crewloom 코어, 문서 버전, 검증 계획, 리뷰와 병합 복구 |
 | [Minishell](projects/minishell/README.md) | C · POSIX · Readline | 파싱, 파이프·리다이렉션, builtin·외부 명령 실행 |
 | [cub3D](projects/cub3d/README.md) | C · MiniLibX · 그래픽스 | 광선 교차, 거리 보정, 텍스처 렌더링 |
 | [Inception](projects/inception/README.md) | Docker · Shell | NGINX·WordPress·MariaDB, 초기화와 데이터 볼륨 |
@@ -58,6 +65,8 @@
 
 ## 빌드와 실행
 
+Crewloom 코어는 [프로젝트별 Python 실행 안내](projects/ft_transcendence/README.md)를 따릅니다. 아래 Make 타깃은 C/C++ 프로젝트용입니다.
+
 [환경과 프로젝트별 실행 안내](docs/SETUP.md)를 먼저 확인하세요.
 
 ```bash
@@ -72,7 +81,7 @@ make graphics    # cub3D, so_long — X11 필요
 Inception은 `make inception-init`으로 로컬 설정을 준비하고 설정값을 편집한 뒤 `make inception`으로 실행합니다.
 
 ```text
-projects/     프로젝트 소스, Makefile, 리소스, README
+projects/     프로젝트 소스, 빌드 설정, 리소스, README
 docs/         빌드와 실행 안내
 Makefile      프로젝트별 빌드 진입점
 THIRD_PARTY.md  외부 라이브러리와 리소스 안내
